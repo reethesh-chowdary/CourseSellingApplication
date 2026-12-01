@@ -38,10 +38,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
-  padding: 1.75rem;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .user-card h2,
@@ -53,12 +55,12 @@
 }
 
 .btns {
-  padding: 0.7rem 1.2rem;
-  border-radius: 10px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
   border: none;
   background-color: var(--primary);
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease;

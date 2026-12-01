@@ -11,7 +11,7 @@ function GetCourses() {
   useEffect(() => {
     async function preview() {
       try {
-        const response = await axios.get('http://localhost:5005/courses/');
+        const response = await axios.get('https://coursesellingapplication.onrender.com/courses/');
         const dbCourses = response.data.courses || [];
         setCourseData(dbCourses.length > 0 ? dbCourses : sampleCourses);
       } catch {

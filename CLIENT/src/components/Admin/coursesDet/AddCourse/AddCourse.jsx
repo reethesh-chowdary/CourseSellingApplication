@@ -28,7 +28,7 @@ function AddCourse() {
 
         try {
             const response = await axios.post(
-                'http://localhost:5005/admin/addcourse',
+                'https://coursesellingapplication.onrender.com/admin/addcourse',
                 details,
                 {
                     headers: {

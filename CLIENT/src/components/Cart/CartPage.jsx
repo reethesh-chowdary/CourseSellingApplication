@@ -28,7 +28,7 @@ function CartPage() {
 
       for (const item of purchasable) {
         await axios.post(
-          `http://localhost:5005/courses/purchase?courseId=${item._id}`,
+          `https://coursesellingapplication.onrender.com/courses/purchase?courseId=${item._id}`,
           {},
           { headers: { token: userToken } }
         );

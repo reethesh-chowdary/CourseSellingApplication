@@ -9,7 +9,7 @@ function Adminperspective() {
 
   async function preview() {
     try {
-      const response = await axios.get('http://localhost:5005/admin/course/bulk', {
+      const response = await axios.get('https://coursesellingapplication.onrender.com/admin/course/bulk', {
         headers: {
           token: localStorage.getItem('Admintoken')
         }

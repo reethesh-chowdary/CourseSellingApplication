@@ -1,37 +1,49 @@
-/* SigninPage.css */
-
-.signin-container {
+.login-page {
+  min-height: calc(100vh - 65px);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 90vh;
-  background-color: white;
+  padding: 2rem 1.5rem;
 }
 
-.signin-heading {
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: #6b4b4b; /* Matching your navbar brown */
-  margin-bottom: 2rem;
-}
-
-.signin-buttons {
+.login-page-card,
+.login-container {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 2.25rem;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.signin-button {
-  padding: 0.5rem 1.5rem;
-  background-color: #6b4b4b;
-  color: white;
-  border: none;
-  border-radius: 0.375rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+.login-page h2,
+.login-container h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
-.signin-button:hover {
-  background-color: #553939;
+.login-page button,
+.login-container button {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.login-page button:hover,
+.login-container button:hover {
+  background-color: var(--primary-hover);
 }

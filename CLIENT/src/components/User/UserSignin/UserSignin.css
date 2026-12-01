@@ -1,47 +1,67 @@
-.user-signin-container {
+.signin-container,
+.signup-container,
+.auth-container {
+  min-height: calc(100vh - 65px);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 90vh;
-  background-color: white;
-  margin: 0px;
+  padding: 2rem 1.5rem;
 }
 
-.user-signin-heading {
-    font-size: 28px; 
-    font-weight: 600;
-    color: #6b4b4b; 
-    margin-bottom: 32px; 
+.signin-box,
+.signup-box,
+.form-container {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 2.25rem;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.user-signin-input {
-    padding: 8px 16px; 
-    border: 1px solid #ccc;
-    border-radius: 6px; 
-    margin-bottom: 16px; 
+.signin-box h2,
+.signup-box h2,
+.form-container h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
 }
 
-.user-signin-button {
-    padding: 8px 24px; 
-    background-color: #784c4c;
-    color: white;
-    border: none;
-    border-radius: 6px; 
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+.signin-box input,
+.signup-box input,
+.form-container input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: var(--bg);
+  color: var(--text);
 }
-.inputs{
-    display: flex;
-    flex-direction: column;
+
+.signin-box button,
+.signup-box button,
+.form-container button {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
-.user-signin-card{
-    background-color: whitesmoke;
-    padding: 40px;
-    border-radius: 8px;
-}
-.user-signup-link {
-    color: #6b4b4b; 
-    text-decoration: underline; 
-    cursor: pointer;
+
+.signin-box button:hover,
+.signup-box button:hover,
+.form-container button:hover {
+  background-color: var(--primary-hover);
 }

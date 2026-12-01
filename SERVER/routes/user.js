@@ -20,16 +20,14 @@ userRouter.post("/signup", async function (req, res) {
         const parsedDataWithSuccess = requiredBody.safeParse(req.body)
 
         if (!parsedDataWithSuccess.success) {
-            res.json({
+            return res.status(400).json({
                 message: "Incorrect format",
                 error: parsedDataWithSuccess.error
             })
-            return
         }
         const { email, password, firstname, lastname } = req.body;
 
         const hashedPassword = await bcrypt.hash(password, 5)
-        console.log(req.body)
         await UserModel.create({
             email,
             password: hashedPassword,
@@ -40,35 +38,43 @@ userRouter.post("/signup", async function (req, res) {
             message: "You are Successfully Signed Up"
         })
     } catch (err) {
-        res.json({
-            error: "fuck life"
+        if (err.code === 11000) {
+            return res.status(409).json({
+                message: "An account with this email already exists"
+            })
+        }
+        res.status(500).json({
+            message: "Failed to sign up"
         })
     }
 })
 
 userRouter.post("/signin", async function (req, res) {
-    const email = req.body.email;
-    const password = req.body.password;
+    try {
+        const { email, password } = req.body;
 
-    const user = await UserModel.findOne({
-        email: email
-    });
-    console.log(user)
-    const passwordMatch = await bcrypt.compare(password, user.password)
+        const user = await UserModel.findOne({ email });
+        if (!user) {
+            return res.status(403).json({
+                message: "User not found"
+            });
+        }
 
-    if (user && passwordMatch) {
-        const token = jwt.sign({
-            userid: user._id.toString()
-        }, jwt_user_secret)
+        const passwordMatch = await bcrypt.compare(password, user.password);
 
-        res.json({
-            token
-        })
+        if (passwordMatch) {
+            const token = jwt.sign({
+                userid: user._id.toString()
+            }, jwt_user_secret);
 
-    } else {
-        res.status(403).json({
-            message: "Incorrect creds"
-        })
+            res.json({ token });
+        } else {
+            res.status(403).json({
+                message: "Incorrect credentials"
+            });
+        }
+    } catch (err) {
+        res.status(500).json({ message: "Failed to sign in" });
     }
 })
 

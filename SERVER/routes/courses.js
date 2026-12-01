@@ -6,17 +6,30 @@ const { userAuth } = require("../middlewares/userMW")
 const mongoose = require('mongoose');
 
 courseRouter.post("/purchase", userAuth, async function (req, res) {
-    const courseId =  req.query.courseId;
-    const userId =  req.userid
-    const purchase = await PurchasesModel.create({
-        userId,
-        courseId
-    })
-    console.log(purchase)
-    res.json({
-        message: "Successfully Purchased"
-    })
+    try {
+        const courseId = req.query.courseId;
+        const userId = req.userid;
 
+        if (!courseId || !mongoose.Types.ObjectId.isValid(courseId)) {
+            return res.status(400).json({ message: "Invalid course ID" });
+        }
+
+        const existingPurchase = await PurchasesModel.findOne({ userId, courseId });
+        if (existingPurchase) {
+            return res.status(409).json({ message: "You have already purchased this course" });
+        }
+
+        await PurchasesModel.create({
+            userId,
+            courseId
+        });
+
+        res.json({
+            message: "Successfully Purchased"
+        });
+    } catch (err) {
+        res.status(500).json({ message: "Failed to purchase course" });
+    }
 })
 
 courseRouter.get("/", async function (req, res) {

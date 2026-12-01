@@ -1,31 +1,45 @@
-import React,{useState,useEffect} from 'react'
+import React, { useState, useEffect } from 'react';
 import Card from '../CardMaker/Card';
 import axios from 'axios';
+import { sampleCourses } from '../../data/sampleCourses';
 import './GetCourses.css';
+
 function GetCourses() {
-    const [courseData,setCourseData] = useState([]);
+  const [courseData, setCourseData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
     async function preview() {
-            const response = await axios.get('http://localhost:5005/courses/');
-            const {courses} = await response.data;
-            setCourseData(courses);
-        }
-         
-        useEffect(() => {
-          preview(); 
-            console.log(courseData);
-        }, []);
+      try {
+        const response = await axios.get('http://localhost:5005/courses/');
+        const dbCourses = response.data.courses || [];
+        setCourseData(dbCourses.length > 0 ? dbCourses : sampleCourses);
+      } catch {
+        setCourseData(sampleCourses);
+      } finally {
+        setLoading(false);
+      }
+    }
+    preview();
+  }, []);
+
   return (
-    <div>
-      <h4>Courses Preview</h4>
-        {courseData.length > 0 ? (
+    <div className='courses-page'>
+      <div className='courses-header'>
+        <h2>Course Catalog</h2>
+        <p>Add courses to your cart and start learning today</p>
+      </div>
+      {loading ? (
+        <div className='total'><div className='loader'></div></div>
+      ) : (
         <div className='course-list'>
-          {courseData.map((i) => (
-            <Card key={i._id} course={i} />
+          {courseData.map((course) => (
+            <Card key={course._id} course={course} />
           ))}
         </div>
-      ) : <div className='total'><div className="loader"></div></div> }
+      )}
     </div>
-  )
+  );
 }
 
-export default GetCourses
+export default GetCourses;

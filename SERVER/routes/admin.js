@@ -19,11 +19,10 @@ adminRouter.post("/signup",async function(req,res){
         const parsedDataWithSuccess = requiredBody.safeParse(req.body)
     
         if(!parsedDataWithSuccess.success){
-            res.json({
+            return res.status(400).json({
                 message:"Incorrect format",
                 error:parsedDataWithSuccess.error
             })
-            return
         }
     const {email,password,firstname,lastname} = req.body; 
 
@@ -39,8 +38,13 @@ adminRouter.post("/signup",async function(req,res){
         message:"You are Successfully Signed Up"
     })
     }catch(err){
-        res.json({
-            error:"fuck life"
+        if (err.code === 11000) {
+            return res.status(409).json({
+                message: "An admin account with this email already exists"
+            })
+        }
+        res.status(500).json({
+            message:"Failed to sign up"
         })
     }
 })
@@ -119,13 +123,13 @@ adminRouter.put("/updatecourse",adminAuth,async function(req,res){
         price,
         imageURL
     })
-    if (course.modifiedCount > 0){
+    if (course.matchedCount > 0){
         res.json({
             message:"Course Updated Successfully"
         })
     }else{
-        res.json({
-            message:"Something Went Wrong"
+        res.status(404).json({
+            message:"Course not found"
         })
     }
 });

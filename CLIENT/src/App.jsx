@@ -16,14 +16,17 @@ import Adminperspective from './components/Admin/AdminPerspective/Adminperspecti
 import EditCard from './components/Admin/AdminPerspective/EditingCard/EditCard'
 import UserPerspective from './components/User/userpersp/UserPerspective'
 import UserPurchases from './components/User/purchases/UserPurchases'
+import CartPage from './components/Cart/CartPage'
+import { CartProvider } from './context/CartContext'
 function App() {
   return (
-    <div>
+    <CartProvider>
       <BrowserRouter>
         <Navbar/>
         <Routes>
           <Route path="/" element={<MainPage/>} />
           <Route path="/courses/preview" element={<GetCourses/>} />
+          <Route path="/cart" element={<CartPage/>} />
           <Route path="/login" element={<LoginPage/>} />
           <Route path="/admin/signin" element={<AdminSignin/>} />
           <Route path="/admin/signup" element={<AdminSignup/>} />
@@ -40,10 +43,7 @@ function App() {
 
         
       </BrowserRouter>
-      
-        
-     
-    </div>
+    </CartProvider>
   )
 }
 

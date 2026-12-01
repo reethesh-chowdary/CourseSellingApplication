@@ -1,6 +1,5 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import './AddCourse.css'
-import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 function AddCourse() {
@@ -13,7 +12,7 @@ function AddCourse() {
             navigate('/');
             window.location.reload();
         }
-    }, [])
+    }, [navigate])
     async function addingCourse() {
         const title = document.getElementById('title').value;
         const price = document.getElementById('price').value;

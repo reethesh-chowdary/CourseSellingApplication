@@ -1,8 +1,6 @@
-import React, { use } from 'react'
+import React, { useEffect } from 'react'
 import './AdminDashboard.css'
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import axios from 'axios'
 function AdminDashboard() {
   const navigate = useNavigate()
   useEffect(()=>{
@@ -13,7 +11,7 @@ function AdminDashboard() {
       navigate('/');
       window.location.reload();
     }
-  },[])
+  },[navigate])
   return (
     <div className='admin-main'>
       <div className='admin-headings'>

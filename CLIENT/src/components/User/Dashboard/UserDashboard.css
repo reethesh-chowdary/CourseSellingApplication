@@ -1,47 +1,69 @@
-.user-dashboard{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 70vh;
-    
-    margin: 0px;
+.user-main,
+.admin-main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
 }
-.user-main{
-    background-color: lab(96.19% 0.01 -0.01);
-    
+
+.user-headings,
+.admin-headings {
+  margin-bottom: 2rem;
 }
-.user-card{
-    background-color: #784c4c;
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+.user-headings h3,
+.admin-headings h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
 }
-h4{
-    text-align: center;
+
+.user-headings h4,
+.admin-headings h4 {
+  margin: 0;
+  font-weight: 400;
+  color: var(--text-muted);
 }
-.user-dashboard{
-    display: flex;
-    flex-direction: column;
+
+.user-dashboard,
+.admin-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
 }
-h3{
-    text-align: center;
+
+.user-card,
+.admin-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }
-.btns{
-    background-color: aliceblue;
-    color: black;
-    margin: 10px;
-    border-radius: 8px;
+
+.user-card h2,
+.admin-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
 }
-.outBtns{
-    background-color: #784c4c;
-    color: white;
-    margin: 10px;
-    border-radius: 8px;
+
+.btns {
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
-.buttons{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
+
+.btns:hover {
+  background-color: var(--primary-hover);
 }

@@ -1,3 +1,7 @@
+.user-signin-container,
+.admin-signin-container,
+.user-signup-container,
+.admin-signup-container,
 .signin-container,
 .signup-container,
 .auth-container {
@@ -8,6 +12,10 @@
   padding: 2rem 1.5rem;
 }
 
+.user-signin-card,
+.admin-signin-card,
+.user-signup-card,
+.admin-signup-card,
 .signin-box,
 .signup-box,
 .form-container {
@@ -20,24 +28,38 @@
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
+.user-signin-heading,
+.admin-signin-heading,
+.user-signup-heading,
+.admin-signup-heading,
 .signin-box h2,
 .signup-box h2,
 .form-container h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.5rem;
+  margin: 0;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--text);
   text-align: center;
 }
 
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.user-signin-input,
+.admin-signin-input,
+.user-signup-input,
+.admin-signup-input,
 .signin-box input,
 .signup-box input,
 .form-container input {
   width: 100%;
-  padding: 0.7rem 0.9rem;
+  padding: 0.75rem 0.95rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 0.95rem;
@@ -45,6 +67,10 @@
   color: var(--text);
 }
 
+.user-signin-button,
+.admin-signin-button,
+.user-signup-button,
+.admin-signup-button,
 .signin-box button,
 .signup-box button,
 .form-container button {
@@ -60,8 +86,37 @@
   transition: background-color 0.15s ease;
 }
 
+.user-signin-button:hover,
+.admin-signin-button:hover,
+.user-signup-button:hover,
+.admin-signup-button:hover,
 .signin-box button:hover,
 .signup-box button:hover,
 .form-container button:hover {
   background-color: var(--primary-hover);
+}
+
+.user-signin-text,
+.admin-signin-text {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.user-signup-link,
+.admin-signup-link,
+.user-signin-link,
+.admin-signin-link {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.user-signup-link:hover,
+.admin-signup-link:hover,
+.user-signin-link:hover,
+.admin-signin-link:hover {
+  text-decoration: underline;
 }

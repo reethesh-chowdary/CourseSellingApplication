@@ -1,17 +1,19 @@
-.user-card-buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+@import '../../CardMaker/card.css';
+
+.purchase-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
-.btns{
-    background-color: aliceblue;
-    color: black;
-    margin: 10px;
-    border-radius: 8px;
-}
-h4{
-    text-align: center;
-    margin-left: 20px;
+
+.purchase-btn:hover {
+  background-color: var(--primary-hover);
 }

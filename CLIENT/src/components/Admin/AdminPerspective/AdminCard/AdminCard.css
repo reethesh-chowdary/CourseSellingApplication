@@ -1,13 +1,38 @@
-.admin-card-buttons {
+@import '../../../CardMaker/card.css';
+
+.course-actions {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
 }
-.btns{
-    background-color: aliceblue;
-    color: black;
-    margin: 10px;
-    border-radius: 8px;
+
+.edit-btn,
+.delete-btn {
+  flex: 1;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.15s ease;
+}
+
+.edit-btn {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.edit-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.delete-btn {
+  background-color: #fef2f2;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
 }

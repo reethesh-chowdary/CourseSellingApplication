@@ -9,7 +9,7 @@ const FALLBACK_IMAGE =
 function Card({ course }) {
   const { addToCart, isInCart } = useCart();
   const navigate = useNavigate();
-  const isAdmin = !!localStorage.getItem('Admintoken');
+  const isUser = !!localStorage.getItem('Usertoken');
   const inCart = isInCart(course._id);
 
   return (
@@ -28,7 +28,7 @@ function Card({ course }) {
         <p className='course-description'>{course.description}</p>
         <div className='course-footer'>
           <span className='course-price'>${course.price}</span>
-          {!isAdmin && (inCart ? (
+          {isUser && (inCart ? (
             <button
               className='card-btn card-btn-added'
               onClick={() => navigate('/cart')}

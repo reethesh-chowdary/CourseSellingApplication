@@ -7,7 +7,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { cartCount } = useCart();
-  const isAdmin = !!localStorage.getItem('Admintoken');
+  const isUser = !!localStorage.getItem('Usertoken');
   const [isLoggedIn, setIsLoggedIn] = useState(
     !!(localStorage.getItem('Admintoken') || localStorage.getItem('Usertoken'))
   );
@@ -48,7 +48,7 @@ const Navbar = () => {
         >
           Courses
         </button>
-        {!isAdmin && (
+        {isUser && (
           <button
             className={`nav-btn nav-cart-btn ${location.pathname === '/cart' ? 'active' : ''}`}
             onClick={() => navigate('/cart')}

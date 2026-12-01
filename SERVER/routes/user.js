@@ -25,7 +25,8 @@ userRouter.post("/signup", async function (req, res) {
                 error: parsedDataWithSuccess.error
             })
         }
-        const { email, password, firstname, lastname } = req.body;
+        const { password, firstname, lastname } = req.body;
+        const email = req.body.email.trim().toLowerCase();
 
         const hashedPassword = await bcrypt.hash(password, 5)
         await UserModel.create({
@@ -51,7 +52,14 @@ userRouter.post("/signup", async function (req, res) {
 
 userRouter.post("/signin", async function (req, res) {
     try {
-        const { email, password } = req.body;
+        const { password } = req.body;
+        const email = req.body.email?.trim().toLowerCase();
+
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Email and password are required"
+            });
+        }
 
         const user = await UserModel.findOne({ email });
         if (!user) {

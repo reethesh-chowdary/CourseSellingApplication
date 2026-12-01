@@ -24,7 +24,8 @@ adminRouter.post("/signup",async function(req,res){
                 error:parsedDataWithSuccess.error
             })
         }
-    const {email,password,firstname,lastname} = req.body; 
+    const {password,firstname,lastname} = req.body;
+    const email = req.body.email.trim().toLowerCase();
 
     const hashedPassword = await bcrypt.hash(password,5)
 
@@ -50,23 +51,34 @@ adminRouter.post("/signup",async function(req,res){
 })
 
 adminRouter.post("/signin", async function (req, res) {
-    const { email, password } = req.body;
+    try {
+        const { password } = req.body;
+        const email = req.body.email?.trim().toLowerCase();
 
-    const admin = await AdminModel.findOne({ email });
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Email and password are required"
+            });
+        }
 
-    if (!admin) {
-        return res.status(403).json({
-            message: "Admin not found"
-        });
-    }
+        const admin = await AdminModel.findOne({ email });
 
-    const passwordMatch = await bcrypt.compare(password, admin.password);
+        if (!admin) {
+            return res.status(403).json({
+                message: "Admin not found"
+            });
+        }
 
-    if (passwordMatch) {
-        const token = jwt.sign({ creatorid: admin._id.toString() }, jwt_admin_secret);
-        res.json({ token });
-    } else {
-        res.status(403).json({ message: "Incorrect credentials" });
+        const passwordMatch = await bcrypt.compare(password, admin.password);
+
+        if (passwordMatch) {
+            const token = jwt.sign({ creatorid: admin._id.toString() }, jwt_admin_secret);
+            res.json({ token });
+        } else {
+            res.status(403).json({ message: "Incorrect credentials" });
+        }
+    } catch (err) {
+        res.status(500).json({ message: "Failed to sign in" });
     }
 });
 

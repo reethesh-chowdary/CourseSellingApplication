@@ -6,14 +6,34 @@ import './GetCourses.css';
 
 function GetCourses() {
   const [courseData, setCourseData] = useState([]);
+  const [purchasedIds, setPurchasedIds] = useState(new Set());
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function preview() {
       try {
-        const response = await axios.get('https://coursesellingapplication.onrender.com/courses/');
-        const dbCourses = response.data.courses || [];
+        const userToken = localStorage.getItem('Usertoken');
+        const requests = [
+          axios.get('https://coursesellingapplication.onrender.com/courses/'),
+        ];
+        if (userToken) {
+          requests.push(
+            axios.get(
+              'https://coursesellingapplication.onrender.com/user/purchases',
+              { headers: { token: userToken } }
+            )
+          );
+        }
+
+        const [coursesRes, purchasesRes] = await Promise.all(requests);
+        const dbCourses = coursesRes.data.courses || [];
         setCourseData(dbCourses.length > 0 ? dbCourses : sampleCourses);
+
+        if (purchasesRes?.data?.allCourses) {
+          setPurchasedIds(
+            new Set(purchasesRes.data.allCourses.map((c) => c._id))
+          );
+        }
       } catch {
         setCourseData(sampleCourses);
       } finally {
@@ -34,7 +54,11 @@ function GetCourses() {
       ) : (
         <div className='course-list'>
           {courseData.map((course) => (
-            <Card key={course._id} course={course} />
+            <Card
+              key={course._id}
+              course={course}
+              isPurchased={purchasedIds.has(course._id)}
+            />
           ))}
         </div>
       )}

@@ -6,7 +6,7 @@ import './card.css';
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80';
 
-function Card({ course }) {
+function Card({ course, isPurchased = false }) {
   const { addToCart, isInCart } = useCart();
   const navigate = useNavigate();
   const isUser = !!localStorage.getItem('Usertoken');
@@ -28,7 +28,14 @@ function Card({ course }) {
         <p className='course-description'>{course.description}</p>
         <div className='course-footer'>
           <span className='course-price'>${course.price}</span>
-          {isUser && (inCart ? (
+          {isUser && (isPurchased ? (
+            <button
+              className='card-btn card-btn-added'
+              onClick={() => navigate('/user/purchases')}
+            >
+              Purchased
+            </button>
+          ) : inCart ? (
             <button
               className='card-btn card-btn-added'
               onClick={() => navigate('/cart')}
